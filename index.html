@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aria Orni — Portfolio</title>
+  <meta name="description" content="Aria Orni — CS undergrad at the University at Buffalo. Research in ML for materials, reinforcement learning, and full-stack projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #f5f4f0;
+      --surface:   #ffffff;
+      --border:    #e2e0d8;
+      --text:      #181816;
+      --muted:     #44443f;
+      --accent:    #2c5f2e;
+      --accent-bg: #edf3ed;
+      --tag-bg:    #eceae4;
+      --tag-text:  #2b2b28;
+      --mono:      'Geist Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+    body {
+      font-family: 'Geist', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 3rem; height: 60px;
+      background: rgba(245,244,240,0.88);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    nav.scrolled { border-bottom-color: var(--border); }
+    .nav-logo { font-family: 'Fraunces', serif; font-size: 1rem; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+    .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem; color: var(--muted); text-decoration: none;
+      padding: 5px 12px; border-radius: 20px; white-space: nowrap;
+      transition: color 0.18s, background 0.18s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--tag-bg); }
+    .nav-links .nav-resume { color: var(--text); border: 1px solid var(--border); margin-left: 0.5rem; }
+    .nav-links .nav-resume:hover { background: var(--surface); border-color: #bbb; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 80px 3rem 4rem; max-width: 1100px; margin: 0 auto; gap: 5rem;
+    }
+    .hero-photo-col {
+      flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+      opacity: 0; animation: fadeUp 0.7s ease 0.1s forwards;
+    }
+    .photo-frame {
+      width: 230px; height: 280px; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--tag-bg);
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-placeholder {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0.75rem; color: var(--muted);
+    }
+    .photo-placeholder svg { opacity: 0.35; }
+    .photo-placeholder span { font-size: 0.75rem; font-family: var(--mono); }
+
+    .social-chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .social-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--mono); font-size: 0.72rem; padding: 4px 10px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      text-decoration: none; transition: color 0.18s, border-color 0.18s;
+    }
+    .social-chip:hover { color: var(--text); border-color: #aaa; }
+    .social-chip svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+    .hero-bio-col { flex: 1; opacity: 0; animation: fadeUp 0.7s ease 0.25s forwards; }
+    .available-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--mono); font-size: 0.72rem; color: var(--accent);
+      background: var(--accent-bg); padding: 4px 12px; border-radius: 20px; margin-bottom: 1.25rem;
+    }
+    .badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: blink 2s ease-in-out infinite; }
+
+    .hero-name {
+      font-family: 'Fraunces', serif; font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 400; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 0.5rem;
+    }
+    .hero-name em { font-style: italic; color: var(--muted); }
+    .hero-title { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-bottom: 1.5rem; letter-spacing: 0.03em; }
+    .hero-bio-text { font-size: 0.98rem; color: var(--text); line-height: 1.8; max-width: 500px; font-weight: 400; margin-bottom: 1.75rem; }
+
+    .hero-skills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 2rem; max-width: 520px; }
+    .skill-tag { font-family: var(--mono); font-size: 0.72rem; background: var(--tag-bg); color: var(--tag-text); padding: 3px 10px; border-radius: 4px; }
+
+    .hero-languages { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); margin: -0.9rem 0 2rem; }
+    .hero-cta { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 0.55rem 1.2rem;
+      font-size: 0.84rem; border-radius: 7px; text-decoration: none;
+      transition: all 0.18s; border: 1px solid transparent;
+    }
+    .btn-dark { background: var(--text); color: var(--bg); }
+    .btn-dark:hover { background: #2e2e2c; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface); border-color: #bbb; }
+
+    .divider { border: none; border-top: 1px solid var(--border); max-width: 1100px; margin: 0 auto; }
+
+    /* SECTIONS */
+    .section { max-width: 1100px; margin: 0 auto; padding: 5rem 3rem; }
+    .section-eyebrow { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .section-heading { font-family: 'Fraunces', serif; font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 400; letter-spacing: -0.03em; margin-bottom: 3rem; }
+    .subsection-heading { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin: 3.5rem 0 1rem; }
+
+    /* EXPERIENCE ROWS */
+    .exp-list { display: flex; flex-direction: column; }
+    .exp-row { display: grid; grid-template-columns: 160px 1fr; gap: 2.5rem; padding: 2rem 0; border-bottom: 1px solid var(--border); }
+    .exp-row:first-child { border-top: 1px solid var(--border); }
+    .exp-period { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); line-height: 1.5; padding-top: 3px; }
+    .exp-role { font-size: 0.97rem; font-weight: 500; }
+    .exp-company { font-size: 0.84rem; color: var(--muted); margin-bottom: 0.6rem; }
+    .exp-desc { font-size: 0.85rem; color: var(--text); line-height: 1.75; font-weight: 400; }
+    .exp-desc ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .exp-desc li { position: relative; padding-left: 1rem; }
+    .exp-desc li::before { content: "–"; position: absolute; left: 0; color: var(--text); }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0.75rem; }
+    .exp-tag { font-family: var(--mono); font-size: 0.68rem; background: var(--tag-bg); color: var(--tag-text); padding: 2px 7px; border-radius: 3px; }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.6rem; display: flex; flex-direction: column; gap: 0.8rem;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover { border-color: #bbb; transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+    .project-top { display: flex; justify-content: flex-end; align-items: flex-start; gap: 0.5rem; }
+    .project-links { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .project-link-btn {
+      font-family: var(--mono); font-size: 0.68rem; color: var(--muted); text-decoration: none;
+      padding: 3px 8px; border: 1px solid var(--border); border-radius: 20px; white-space: nowrap; transition: all 0.18s;
+    }
+    .project-link-btn:hover { color: var(--text); border-color: #aaa; }
+    .project-title { font-size: 0.98rem; font-weight: 500; line-height: 1.35; }
+    .project-meta { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); margin-top: -0.4rem; }
+    .project-award { display: inline-block; font-family: var(--mono); font-size: 0.68rem; color: var(--accent); background: var(--accent-bg); padding: 2px 8px; border-radius: 20px; align-self: flex-start; }
+    .project-desc { font-size: 0.84rem; color: var(--text); line-height: 1.7; flex: 1; font-weight: 400; }
+    .project-desc ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .project-desc li { position: relative; padding-left: 1rem; }
+    .project-desc li::before { content: "–"; position: absolute; left: 0; color: var(--text); }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 0.25rem; }
+    .project-tag { font-family: var(--mono); font-size: 0.68rem; background: var(--tag-bg); color: var(--tag-text); padding: 2px 7px; border-radius: 3px; }
+
+    /* HONORS + POSTERS */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .plain-list { list-style: none; display: flex; flex-direction: column; }
+    .plain-list li { font-size: 0.86rem; color: var(--text); font-weight: 400; line-height: 1.65; padding: 0.85rem 0; border-bottom: 1px solid var(--border); }
+    .plain-list li:first-child { border-top: 1px solid var(--border); }
+    .plain-list strong { color: var(--text); font-weight: 500; }
+    .plain-list .date { font-family: var(--mono); font-size: 0.7rem; display: block; margin-top: 2px; }
+
+    /* CONTACT */
+    .contact-band { background: var(--text); padding: 5rem 3rem; }
+    .contact-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: center; }
+    .contact-heading { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 400; color: #f5f4f0; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.75rem; }
+    .contact-label { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 400; color: #f5f4f0; letter-spacing: -0.03em; }
+    .contact-sub { font-size: 0.88rem; color: #777; font-weight: 400; line-height: 1.7; }
+    .contact-links-list { display: flex; flex-direction: column; gap: 0.7rem; }
+    .contact-row { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: #d9d7d0; transition: color 0.18s; }
+    .contact-row:hover { color: #ffffff; }
+    .contact-row svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .contact-row span { font-family: var(--mono); font-size: 0.78rem; }
+
+    .site-footer { background: var(--text); border-top: 1px solid #2a2a28; padding: 1.5rem 3rem; display: flex; justify-content: space-between; color: #a8a6a0; font-size: 0.75rem; font-family: var(--mono); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 1rem; }
+      .nav-links a { padding: 5px 7px; font-size: 0.75rem; }
+      .nav-logo { display: none; }
+      .hero { flex-direction: column; padding: 80px 1.5rem 3rem; gap: 2.5rem; align-items: flex-start; }
+      .hero-photo-col { flex-direction: row; align-items: flex-start; gap: 1.25rem; }
+      .photo-frame { width: 110px; height: 140px; flex-shrink: 0; }
+      .social-chips { flex-direction: column; }
+      .section { padding: 3.5rem 1.5rem; }
+      .exp-row { grid-template-columns: 1fr; gap: 0.4rem; }
+      .two-col { grid-template-columns: 1fr; gap: 0; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .contact-band { padding: 3.5rem 1.5rem; }
+      .site-footer { flex-direction: column; gap: 0.3rem; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#top" class="nav-logo">Aria Orni</a>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://github.com/YOUR-GITHUB" target="_blank" rel="noopener">GitHub ↗</a></li>
+    <li><a href="https://linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="top" class="hero">
+  <div class="hero-photo-col">
+    <div class="photo-frame">
+      <img src="photo.jpg" alt="Aria Orni" />
+    </div>
+    <div class="social-chips">
+      <a href="https://github.com/YOUR-GITHUB" target="_blank" rel="noopener" class="social-chip">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        github
+      </a>
+      <a href="https://linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener" class="social-chip">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin
+      </a>
+      <a href="mailto:aria.orni@gmail.com" class="social-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        email
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-bio-col">
+    <h1 class="hero-name">Aria<br><em>Orni.</em></h1>
+    <p class="hero-title">CS · University at Buffalo · Honors College · Buffalo, NY</p>
+    <p class="hero-bio-text">
+      I'm a Computer Science undergrad at the University at Buffalo, doing research at the intersection of machine learning and materials design, and building full-stack and AI projects on the side. I also teach Data Structures as a TA. Hackathon winner (UB Hacking 2025 &amp; 2026) and Tau Beta Pi member.
+    </p>
+    <div class="hero-skills">
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">TypeScript</span>
+      <span class="skill-tag">JavaScript</span>
+      <span class="skill-tag">Java</span>
+      <span class="skill-tag">C</span>
+      <span class="skill-tag">Swift</span>
+      <span class="skill-tag">PHP</span>
+      <span class="skill-tag">SQL</span>
+      <span class="skill-tag">OCaml</span>
+      <span class="skill-tag">React</span>
+      <span class="skill-tag">Next.js</span>
+      <span class="skill-tag">Django</span>
+      <span class="skill-tag">PyTorch</span>
+      <span class="skill-tag">PostgreSQL</span>
+      <span class="skill-tag">AWS</span>
+    </div>
+    <p class="hero-languages">Languages: English and Bengali (fluent), Hindi (basic)</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-dark">See my projects</a>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- RESEARCH -->
+<section id="research" class="section">
+  <p class="section-eyebrow">Research</p>
+  <h2 class="section-heading">Research experience</h2>
+
+  <div class="exp-list">
+    <div class="exp-row reveal">
+      <div class="exp-period">May 2026<br>– Present</div>
+      <div>
+        <div class="exp-role">Undergraduate Research Assistant</div>
+        <div class="exp-company">Peng Research Lab, Materials Design and Innovation, UB · Advisor: Dr. Jiayu Peng</div>
+        <div class="exp-desc"><ul>
+          <li>Built UMAPourbaix, an adapter that plugs Meta's pretrained UMA (Universal Model for Atoms) into the lab's Monte Carlo surface-sampling pipeline as a drop-in replacement for material-specific potentials (CHGNet, MACE).</li>
+          <li>Compared UMA and CHGNet across 49 pH/potential conditions (~490,000 Monte Carlo trials each) and found opposite trends.</li>
+          <li>Developing an active learning workflow to fine-tune UMA with a small set of DFT calculations, choosing which structures to label so the model reaches DFT-level accuracy on new materials without training from scratch.</li>
+        </ul></div>
+        <div class="exp-tags"><span class="exp-tag">UMA</span><span class="exp-tag">CHGNet</span><span class="exp-tag">MACE</span><span class="exp-tag">Active Learning</span><span class="exp-tag">Monte Carlo</span></div>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-period">May 2026<br>– Aug 2026</div>
+      <div>
+        <div class="exp-role">Undergraduate Research Assistant</div>
+        <div class="exp-company">Computational Literacies Lab, UB · Advisor: Dr. Christopher Proctor</div>
+        <div class="exp-desc"><ul>
+          <li>Tested the autocoding branch of QC, an AI-assisted qualitative coding tool, using language models through LM Studio to extend manually assigned qualitative codes.</li>
+          <li>Added flags and functionality to the outliers feature and contributed to design discussions about its behavior and interface.</li>
+        </ul></div>
+        <div class="exp-tags"><span class="exp-tag">Python</span><span class="exp-tag">LM Studio</span><span class="exp-tag">LLMs</span></div>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-period">Aug 2025<br>– Oct 2025</div>
+      <div>
+        <div class="exp-role">Undergraduate Research Assistant</div>
+        <div class="exp-company">University at Buffalo · Advisor: Dr. Xi Lu</div>
+        <div class="exp-desc"><ul>
+          <li>Conducted qualitative coding for a study examining technology use and sociocultural challenges related to men's health and andropause.</li>
+        </ul></div>
+        <div class="exp-tags"><span class="exp-tag">Qualitative Coding</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <p class="section-eyebrow">Selected work</p>
+  <h2 class="section-heading">Projects</h2>
+
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <div class="project-links">
+          <a href="https://github.com/YOUR-GITHUB/polaris" target="_blank" rel="noopener" class="project-link-btn">GitHub ↗</a>
+          <a href="#" class="project-link-btn">Devpost ↗</a>
+          <a href="#" class="project-link-btn">Demo ↗</a>
+        </div>
+      </div>
+      <div class="project-title">Polaris — AI Reading Aid for People with Dyslexia</div>
+      <div class="project-meta">Nov 2026 · UB Hacking 2026</div>
+      <span class="project-award">Runner-Up</span>
+      <div class="project-desc"><ul>
+        <li>Built a quiz-driven personalization flow that sets each reader's font, text size, spacing, background, voice, and speed, saves it to their account, and applies it in both the macOS app and the website.</li>
+        <li>Built TTS cleanup that expands abbreviations and strips URLs and citations, calling Gemini only if needed.</li>
+        <li>Added a conversational Ask feature with full session history, saved to PostgreSQL (JSONB) via new API routes.</li>
+      </ul></div>
+      <div class="project-tags"><span class="project-tag">Swift</span><span class="project-tag">TypeScript</span><span class="project-tag">Next.js</span><span class="project-tag">Gemini API</span><span class="project-tag">Vercel</span></div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <div class="project-links">
+          <a href="https://github.com/YOUR-GITHUB/qbuf" target="_blank" rel="noopener" class="project-link-btn">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-title">QBUF — Value-Based Multi-Agent Deicing Dispatch at BUF</div>
+      <div class="project-meta">Aug – Nov 2026 · Reinforcement Learning course project</div>
+      <div class="project-desc"><ul>
+        <li>Built a multi-agent Dec-POMDP simulation of gate-based aircraft deicing at Buffalo Niagara International Airport from BTS flight data, ASOS weather records, and FAA holdover-time tables.</li>
+        <li>Trained and compared QMIX, DDQN, and tabular Q-learning against FCFS and SSTF heuristics on 550 held-out episodes from winter 2025–26.</li>
+        <li>Learned policies beat the heuristics under fixed weather but fell behind under real storm conditions; traced the failure to agents learning to idle and never refill their tanks.</li>
+      </ul></div>
+      <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">PyTorch</span><span class="project-tag">PettingZoo</span><span class="project-tag">QMIX</span></div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <div class="project-links">
+          <a href="https://github.com/YOUR-GITHUB/svc-central" target="_blank" rel="noopener" class="project-link-btn">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-title">SVC Central — Web App for Finding a Mechanic</div>
+      <div class="project-meta">Aug – Dec 2026 · Experiential Learning, supervised by Josh Khreis</div>
+      <div class="project-desc"><ul>
+        <li>Implemented guest user account linkage, email, and update notifications for web and mobile apps.</li>
+        <li>Contributed to bug fixes and UI/UX improvements.</li>
+      </ul></div>
+      <div class="project-tags"><span class="project-tag">AWS</span><span class="project-tag">React Native</span><span class="project-tag">PHP</span><span class="project-tag">MySQL</span><span class="project-tag">Expo</span></div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <div class="project-links">
+          <a href="https://github.com/YOUR-GITHUB/unfold_studio" target="_blank" rel="noopener" class="project-link-btn">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-title">Unfold Studio — AI Features for Interactive Storytelling</div>
+      <div class="project-meta">Aug 2025 – May 2026 · Supervised by Dr. Christopher Proctor</div>
+      <div class="project-desc"><ul>
+        <li>Developed an AI character-interaction feature for a storytelling web app that teaches computer science.</li>
+        <li>Wrote prompts and updated application code for features powered by OpenAI language models.</li>
+        <li>Evaluated the story-continuation feature by varying prompts and comparing outputs against a team-developed reference standard.</li>
+      </ul></div>
+      <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Django</span><span class="project-tag">PostgreSQL</span><span class="project-tag">OpenAI API</span></div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <div class="project-links">
+          <a href="https://github.com/YOUR-GITHUB/easne" target="_blank" rel="noopener" class="project-link-btn">GitHub ↗</a>
+          <a href="#" class="project-link-btn">Devpost ↗</a>
+          <a href="#" class="project-link-btn">Demo ↗</a>
+        </div>
+      </div>
+      <div class="project-title">EAS&amp;E — Arthritis Support Application</div>
+      <div class="project-meta">Nov 2025 · UB Hacking 2025</div>
+      <span class="project-award">Best AI/ML Hack</span>
+      <div class="project-desc"><ul>
+        <li>Built responsive frontend interfaces guiding users through posture and hand-exercise routines in a computer-vision web app for people with arthritis.</li>
+        <li>Collaborated on pairing exercise guidance with a retrieval-augmented chatbot grounded in supplied arthritis-related documents.</li>
+      </ul></div>
+      <div class="project-tags"><span class="project-tag">React</span><span class="project-tag">Computer Vision</span><span class="project-tag">RAG</span></div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <p class="section-eyebrow">Experience</p>
+  <h2 class="section-heading">Work &amp; teaching</h2>
+
+  <div class="exp-list">
+    <div class="exp-row reveal">
+      <div class="exp-period">Aug 2025<br>– Present</div>
+      <div>
+        <div class="exp-role">Undergraduate Teaching Assistant — CSE 250: Data Structures</div>
+        <div class="exp-company">Department of Computer Science and Engineering, UB · Dr. Eric Mikida and Dr. Yorah Bosse</div>
+        <div class="exp-desc"><ul>
+          <li>Lead recitations on linked lists, hash maps, asymptotic bounds, and runtime analysis; currently serving a third semester as a TA.</li>
+          <li>Hold weekly office hours supporting students with data structures, problem-solving, and debugging.</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-period">Aug 2025<br>– Present</div>
+      <div>
+        <div class="exp-role">Student Assistant</div>
+        <div class="exp-company">Orientation, Transitions, and Parent Programs, UB</div>
+        <div class="exp-desc"><ul>
+          <li>Deliver front-line customer service by assisting students in person and over the phone.</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-period">Nov 2024<br>– Present</div>
+      <div>
+        <div class="exp-role">Student Assistant</div>
+        <div class="exp-company">School of Engineering and Applied Sciences, UB</div>
+        <div class="exp-desc"><ul>
+          <li>Deliver front-line customer service in a high-traffic academic advising office.</li>
+          <li>Maintain confidentiality and professionalism while assisting diverse student needs.</li>
+          <li>Provide accurate information and direct students to the appropriate campus resources.</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-period">Aug 2024<br>– Mar 2025</div>
+      <div>
+        <div class="exp-role">Undergraduate Tutor</div>
+        <div class="exp-company">Tutoring and Academic Support Services, UB</div>
+        <div class="exp-desc"><ul>
+          <li>Provided individual tutoring in Calculus I and II, Intro to Computer Science I and II, Discrete Structures, and Data Structures.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="subsection-heading">Leadership &amp; student engagement</p>
+
+  <div class="exp-list">
+    <div class="exp-row reveal">
+      <div class="exp-period">May 2025<br>– Aug 2025</div>
+      <div>
+        <div class="exp-role">Orientation Operations Assistant</div>
+        <div class="exp-company">Orientation, Transitions, and Parent Programs, UB</div>
+        <div class="exp-desc"><ul>
+          <li>Supported large-scale orientation programs by managing logistics and space setup.</li>
+          <li>Collaborated with professional staff and student leaders to create smooth, inclusive, and welcoming experiences for incoming students.</li>
+          <li>Addressed real-time program issues with professionalism, adaptability, and clear communication.</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-period">Jan 2025<br>– May 2025</div>
+      <div>
+        <div class="exp-role">Academic Coach</div>
+        <div class="exp-company">Tutoring and Academic Support Services, UB</div>
+        <div class="exp-desc"><ul>
+          <li>Met individually with students to assess academic challenges and develop personalized success plans.</li>
+          <li>Supported student growth through goal setting and time management strategies.</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-period">Jun 2024<br>– Aug 2024</div>
+      <div>
+        <div class="exp-role">Orientation Leader</div>
+        <div class="exp-company">Orientation, Transitions, and Parent Programs, UB</div>
+        <div class="exp-desc"><ul>
+          <li>Supported new undergraduate students in their academic, personal, and social transition to UB.</li>
+          <li>Served as a peer mentor and primary point of contact for students and families during orientation.</li>
+          <li>Led and facilitated informational sessions, small-group discussions, campus tours, and community-building events.</li>
+          <li>Upheld university policies and ensured student safety in collaboration with professional staff.</li>
+          <li>Assisted in training and supervising Welcome Weekend Leaders.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HONORS + POSTERS -->
+  <div class="two-col" style="margin-top:1rem;">
+    <div>
+      <p class="subsection-heading">Honors &amp; awards</p>
+      <ul class="plain-list reveal">
+        <li><strong>Runner-Up, UB Hacking 2026</strong> — Polaris, four-member team</li>
+        <li><strong>Best AI/ML Hack, UB Hacking 2025</strong> — EAS&amp;E, four-member team</li>
+        <li><strong>Tau Beta Pi</strong> — engineering honor society</li>
+        <li><strong>Dean's List</strong> — Spring 2024, Fall 2024, Spring 2025, Fall 2025, Spring 2026</li>
+        <li><strong>University Honors College</strong></li>
+      </ul>
+    </div>
+    <div>
+      <p class="subsection-heading">Poster presentations</p>
+      <ul class="plain-list reveal">
+        <li><strong>QBUF: Value-Based Multi-Agent Deicing Dispatch at BUF</strong>CSE Demo Day, UB<span class="date">Dec 2026 · with Ohan Ahmad</span></li>
+        <li><strong>SVC Central: Your Car. Your Mechanic. Your Schedule.</strong>CSE Demo Day, UB<span class="date">Dec 2026</span></li>
+        <li><strong>Toward a Universal AI Model for Materials Design</strong>CAS Summer Undergraduate Research Poster Session, UB<span class="date">Jul 2026 · with Chuanyu Liu, Jiayu Peng</span></li>
+        <li><strong>Unfold Studio: Spring 2026</strong>CSE Demo Day, UB<span class="date">May 2026</span></li>
+        <li><strong>Unfold Studio: Fall 2025</strong>CSE Demo Day, UB<span class="date">Dec 2025</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact" class="contact-band">
+  <div class="contact-inner reveal">
+    <div><h2 class="contact-label">Contact</h2></div>
+    <div class="contact-links-list">
+      <a href="mailto:aria.orni@gmail.com" class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span>aria.orni@gmail.com</span>
+      </a>
+      <a href="mailto:ariaorni@buffalo.edu" class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span>ariaorni@buffalo.edu</span>
+      </a>
+      <a href="https://github.com/YOUR-GITHUB" target="_blank" rel="noopener" class="contact-row">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        <span>github.com/YOUR-GITHUB</span>
+      </a>
+      <a href="https://linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener" class="contact-row">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        <span>linkedin.com/in/YOUR-LINKEDIN</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <span>Aria Orni © 2026</span>
+  <span>Hosted on <a href="https://pages.github.com" target="_blank" rel="noopener" style="color:inherit;">GitHub Pages</a></span>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 70);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
