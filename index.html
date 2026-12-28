@@ -178,8 +178,14 @@
     .plain-list strong { color: var(--text); font-weight: 500; }
     .plain-list .venue, .plain-list .authors { display: block; }
     .plain-list .venue { color: var(--muted); }
-    .plain-list .poster-link { display: inline-block; margin-top: 0.4rem; font-family: var(--mono); font-size: 0.72rem; color: var(--text); text-decoration: none; border: 1px solid var(--border); border-radius: 20px; padding: 3px 10px; transition: all 0.18s; }
+    .plain-list li { position: relative; }
+    .plain-list .poster-link { position: absolute; top: 0.85rem; right: 0; font-family: var(--mono); font-size: 0.72rem; color: var(--text); text-decoration: none; border: 1px solid var(--border); border-radius: 20px; padding: 3px 10px; white-space: nowrap; transition: all 0.18s; }
     .plain-list .poster-link:hover { border-color: #aaa; background: var(--surface); }
+    .plain-list li:has(.poster-link) { padding-right: 11rem; }
+    @media (max-width: 640px) {
+      .plain-list li:has(.poster-link) { padding-right: 0; }
+      .plain-list .poster-link { position: static; display: inline-block; margin-top: 0.4rem; }
+    }
     .poster-note { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-top: 0.75rem; }
     .plain-list .date { font-family: var(--mono); font-size: 0.7rem; display: block; margin-top: 2px; }
 
@@ -355,6 +361,11 @@
     </div>
 
     <div class="project-card reveal">
+      <div class="project-top">
+        <div class="project-links">
+          <a href="https://github.com/Aria4O/buf-deicing-marl" target="_blank" rel="noopener" class="project-link-btn">GitHub ↗</a>
+        </div>
+      </div>
       <div class="project-title">QBUF — Value-Based Multi-Agent Deicing Dispatch at BUF</div>
       <div class="project-meta">Aug – Nov 2026</div>
       <div class="project-desc"><p>A multi-agent Dec-POMDP simulation of gate-based aircraft deicing at Buffalo Niagara International Airport, built from BTS flight data, ASOS weather records, and FAA holdover-time tables. Trained and compared QMIX, DDQN, and tabular Q-learning against FCFS and SSTF heuristics on 550 held-out episodes from winter 2025–26. Learned policies beat the heuristics under fixed weather but fell behind in real storms, a failure traced to agents learning to idle and never refill their tanks.</p></div>
